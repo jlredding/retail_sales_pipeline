@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.p8
+*.pub
+.env
