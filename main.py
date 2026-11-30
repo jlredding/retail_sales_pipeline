@@ -1,9 +1,12 @@
+
 import logging
 import sys
 
 from pipeline.exceptions import PipelineError
 from pipeline.load import load_raw
 from pipeline.session import get_session
+from pipeline.transform import transform
+from pipeline.validate import validate
 
 logger = logging.getLogger("main")
 
@@ -17,6 +20,8 @@ def main() -> int:
     try:
         session = get_session()
         load_raw(session)
+        valid_df = validate(session)
+        transform(session, valid_df)
         logger.info("Pipeline finished successfully")
         return 0
     except PipelineError as e:
@@ -24,7 +29,7 @@ def main() -> int:
         return 1
     finally:
         if session is not None:
-            session.close()   # always close, even after a failure
+            session.close()
 
 
 if __name__ == "__main__":
