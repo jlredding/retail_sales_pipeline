@@ -14,4 +14,4 @@ class LoadError(PipelineError):
 
 
 class ValidationError(PipelineError):
-    """Data failed a quality check (used in the next step)."""
+    """Data failed a quality check (too many rejected rows, or nothing to validate)."""

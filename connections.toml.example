@@ -1,0 +1,15 @@
+# Copy to ~/.snowflake/connections.toml and fill in. Then: chmod 600 ~/.snowflake/connections.toml
+# Never commit the real file or your private key.
+#
+# account: run in Snowsight ->
+#   SELECT CURRENT_ORGANIZATION_NAME() || '-' || CURRENT_ACCOUNT_NAME();
+
+[retail]
+account = "<ORGNAME-ACCOUNTNAME>"
+user = "<YOUR_SNOWFLAKE_USER>"
+authenticator = "SNOWFLAKE_JWT"
+private_key_file = "/Users/<mac-username>/.snowflake/keys/rsa_key.p8"
+role = "SYSADMIN"
+warehouse = "RETAIL_WH"
+database = "RETAIL_SALES"
+schema = "RAW"
