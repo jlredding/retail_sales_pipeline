@@ -2,6 +2,7 @@
 import logging
 import sys
 
+from pipeline.metrics import build_metrics
 from pipeline.exceptions import PipelineError
 from pipeline.load import load_raw
 from pipeline.session import get_session
@@ -22,6 +23,7 @@ def main() -> int:
         load_raw(session)
         valid_df = validate(session)
         transform(session, valid_df)
+        build_metrics(session)
         logger.info("Pipeline finished successfully")
         return 0
     except PipelineError as e:
